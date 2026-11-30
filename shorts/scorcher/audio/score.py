@@ -94,7 +94,7 @@ sp(whoosh(0.6), C["s13"] - 0.3, 0.5); sp(sizzle(2.5), C["vegas"] - 0.5, 0.3); sp
 def norm_lufs(x, target):
     l = integrated(x); return x * 10 ** ((target - l) / 20) if np.isfinite(l) else x
 if VOICE != "-":
-    v = st(read_wav(VOICE))[:, :N]; v = np.pad(v, ((0, 0), (0, N - v.shape[1])))
+    v = st(read_wav(VOICE)[0])[:, :N]; v = np.pad(v, ((0, 0), (0, N - v.shape[1])))
     v = norm_lufs(v, -16.0)
     # duck music/sfx under speech (short-term envelope)
     e = np.abs(v[0]); k = ns(0.12)

@@ -395,7 +395,7 @@ export class World {
     // ---- Las Vegas ----
     const v = new Batch(), vx = VEGAS[0], vz = VEGAS[2];
     v.add(quad(V(vx - 150, 0, vz + 150), V(vx + 150, 0, vz + 150), V(vx + 150, 0, vz - 150), V(vx - 150, 0, vz - 150), 75, 75), lam("deck", () => ({ map: rep(slabs("deckT", "#efd9b0"), 1, 1) })));
-    v.add(quad(V(vx - 11, 0.02, vz + 21), V(vx + 11, 0.02, vz + 21), V(vx + 11, 0.02, vz + 11), V(vx - 11, 0.02, vz + 11)), lam("pool", () => ({ color: "#3ec1e0" })));
+    v.add(quad(V(vx - 11, 0.02, vz + 21), V(vx + 11, 0.02, vz + 21), V(vx + 11, 0.02, vz + 11), V(vx - 11, 0.02, vz + 11)), lam("pool", () => ({ color: "#2a8fe8" })));
     const rim = lam("rim", () => ({ color: "#f7f1e1" }));
     for (const [a, c] of [[V(vx - 11.5, 0, vz + 10.5), V(vx + 11.5, 0.12, vz + 11)], [V(vx - 11.5, 0, vz + 21), V(vx + 11.5, 0.12, vz + 21.5)], [V(vx - 11.5, 0, vz + 11), V(vx - 11, 0.12, vz + 21)], [V(vx + 11, 0, vz + 11), V(vx + 11.5, 0.12, vz + 21)]] as const) v.add(boxGeo(a, c), rim);
     const hotel = lam("hotelGlass", () => ({ map: towerGlass(true) })), RH = 45, HZ = vz + 12;
@@ -537,8 +537,8 @@ export class World {
       }
       case 5: case 12: {
         for (let k = 0; k < 6; k++) {
-          const x = cx - 3 + k * 1.25, z = cz - 2.1 - (k % 2) * 0.7, flash = (Math.floor(t * 6) + k * 3) % 7 === 0;
-          pp(REPORTERS[k], 40 + k, x, 0.15, z, { mode: "stand", expr: k % 3 === 0 ? "shock" : k % 3 === 1 ? "grin" : "nervous", prop: k % 2 ? ["raise", "camera"] : ["hold", "notepad"] });
+          const x = id === 5 ? cx + (k < 3 ? -4.3 + k * 0.75 : 2.6 + (k - 3) * 0.75) : cx - 3 + k * 1.25, z = id === 5 ? cz + 0.6 + (k % 2) * 0.8 : cz - 2.1 - (k % 2) * 0.7, flash = (Math.floor(t * 6) + k * 3) % 7 === 0;
+          pp(REPORTERS[k], 40 + k, x, id === 5 ? 0 : 0.15, z, { mode: "stand", expr: k % 3 === 0 ? "shock" : k % 3 === 1 ? "grin" : "nervous", prop: k % 2 ? ["raise", "camera"] : ["hold", "notepad"] });
           if (flash && k % 2 && id === 5) burst(x + 0.25, 1.85, z + 0.2, 0.2, 0.7);
         }
         if (id === 5) heat(cx, 1.1, cz + 0.9, 1);
