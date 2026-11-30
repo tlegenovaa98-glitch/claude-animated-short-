@@ -198,7 +198,7 @@ class Car {
     const Q = this.panel.geometry.attributes.position, B = Q.array as Float32Array;
     for (let i = 0; i < Q.count; i++) {
       const x = this.panel0[i * 3], y = this.panel0[i * 3 + 1], env = Math.sin(((x + 2.15) / 4.3) * Math.PI) * clamp01(0.6 - y + 0.2);
-      B[i * 3 + 2] = m * env * 0.045 * (Math.sin(x * 9 + Math.sin(y * 11) * 2.2) + 0.6 * Math.sin(x * 23 + y * 7));
+      B[i * 3 + 2] = m * env * 0.09 * (Math.sin(x * 9 + Math.sin(y * 11) * 2.2) + 0.6 * Math.sin(x * 23 + y * 7));
       B[i * 3 + 1] = y - m * env * 0.06 * (0.28 - y) * 4;
     }
     Q.needsUpdate = true; this.panel.geometry.computeVertexNormals();
@@ -286,10 +286,10 @@ export class World {
     const b = new Batch();
     const road = lam("asphalt", () => ({ map: rep(asphalt(), 150, 3) })), pave = lam("slabs", () => ({ map: rep(slabs("slabs", "#cfc8bc"), 1, 1) }));
     const paveM = (x0: number, x1: number, z0: number, z1: number) => { const p = quad(V(x0, 0.15, z1), V(x1, 0.15, z1), V(x1, 0.15, z0), V(x0, 0.15, z0), (x1 - x0) / 3, (z1 - z0) / 3); b.add(p, pave); };
-    b.add(quad(V(-450, 0, 44.4), V(450, 0, 44.4), V(450, 0, 34.6), V(-450, 0, 34.6)), road);
-    paveM(-450, 450, -400, 34.6); paveM(-450, 450, 44.4, 400);
+    b.add(quad(V(-300, 0, 44.4), V(300, 0, 44.4), V(300, 0, 34.6), V(-300, 0, 34.6)), road);
+    paveM(-300, 300, -400, 34.6); paveM(-300, 300, 44.4, 400);
     const curb = lam("curb", () => ({ color: "#d9d4ca" })), white = lam("lineWhite", () => ({ color: "#f4f1ea" })), yellow = lam("lineYellow", () => ({ color: "#f2c230" }));
-    b.add(boxGeo(V(-450, 0, 34.45), V(450, 0.16, 34.65)), curb); b.add(boxGeo(V(-450, 0, 44.35), V(450, 0.16, 44.55)), curb);
+    b.add(boxGeo(V(-300, 0, 34.45), V(300, 0.16, 34.65)), curb); b.add(boxGeo(V(-300, 0, 44.35), V(300, 0.16, 44.55)), curb);
     for (let x = -300; x < 300; x += 6) b.add(boxGeo(V(x, 0, 39.42), V(x + 3, 0.012, 39.58)), white);
     for (const z of [34.8, 34.98]) b.add(boxGeo(V(-300, 0, z), V(-2, 0.012, z + 0.1)), yellow);
     // the tower
@@ -351,7 +351,7 @@ export class World {
     const handle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.025, 0.04), panM); handle.position.set(0.32, 0.04, 0);
     this.pan.add(dish, handle); this.pan.position.set(...PAN); this.pan.rotation.y = -0.5; R.add(this.pan);
     // glare: blaze on the facade, beam, hot spots, rays
-    this.blaze = halo(new THREE.Color(5, 4.2, 2.6)); this.blaze.position.set(FACADE[0], FACADE[1] - 8, FACADE[2] + 3); this.blaze.scale.setScalar(36); R.add(this.blaze);
+    this.blaze = halo(new THREE.Color(5, 4.2, 2.6)); { const a = facadePt(0, 0.33); this.blaze.position.set(a[0], a[1], a[2] + 2); } this.blaze.scale.setScalar(10); R.add(this.blaze);
     this.spotGlow = halo(new THREE.Color(3, 2.4, 1.4)); R.add(this.spotGlow);
     this.carGlow = halo(new THREE.Color(3.5, 2.6, 1.4)); R.add(this.carGlow);
     this.beamMat = new THREE.ShaderMaterial({
@@ -470,19 +470,19 @@ export class World {
     // ---- London props ----
     const melt = id === 1 ? 0.25 + 0.75 * smooth(lt / 3) : id === 3 ? 0 : 1, drive = id === 3 ? -22 * (1 - easeOut(lt / 1.8)) : 0;
     this.car.pose(melt, t, drive);
-    this.bus.visible = id === 2 || id === 8 || id === 9;
+    this.bus.visible = id === 2;
     this.bus.position.set(id === 2 ? 40 - 8 * lt : 10 - 6 * (t - C.s7), 0, 42);
     const lv = id === 13 ? clamp01((lt - (C.kozyrek - 1.1 - C.s12)) / 2.2) : id === 14 ? 1 : 0;
     this.louvres.forEach((m, k) => { const u = clamp01(lv * 1.6 - k * 0.06); m.visible = lv > 0; m.position.y = m.userData.y + (1 - easeOut(u)) * 60; });
     // ---- glare ----
     const sunny = s.set === "london" && !grey && id !== 3 && id !== 13;
     const glareK = id === 9 ? smooth((t - C.bylo + 0.4) / 0.6) : id === 12 ? 1.3 : id === 10 ? 0.8 : sunny ? 1 : id === 13 && lv > 0 ? 0 : 0;
-    this.blaze.visible = glareK > 0; (this.blaze.material as THREE.SpriteMaterial).opacity = glareK;
+    this.blaze.visible = glareK > 0; (this.blaze.material as THREE.SpriteMaterial).opacity = 0.6 * glareK;
     this.beam.visible = glareK > 0 && id !== 1 && id !== 4 && id !== 6; this.beamMat.uniforms.k.value = 0.22 * glareK;
-    this.spotGlow.visible = glareK > 0; this.spotGlow.position.set(SPOT[0], 0.25, SPOT[2]); this.spotGlow.scale.setScalar(5.5);
+    this.spotGlow.visible = glareK > 0 && id !== 1 && id !== 4 && id !== 6; this.spotGlow.position.set(SPOT[0], 0.25, SPOT[2]); this.spotGlow.scale.setScalar(5.5);
     (this.spotGlow.material as THREE.SpriteMaterial).opacity = 0.55 * glareK;
-    this.carGlow.visible = glareK > 0 && (id === 1 || id === 4 || id === 5); this.carGlow.position.set(CAR[0] + 1.2, 1.1, CAR[2] + 1.2); this.carGlow.scale.setScalar(id === 1 || id === 4 ? 1.6 : 3);
-    (this.carGlow.material as THREE.SpriteMaterial).opacity = 0.35 + 0.08 * Math.sin(t * 9);
+    this.carGlow.visible = glareK > 0 && (id === 1 || id === 4 || id === 5); this.carGlow.position.set(CAR[0] + 1.05, 0.95, CAR[2] + 1.15); this.carGlow.scale.setScalar(id === 1 || id === 4 ? 0.5 : 2);
+    (this.carGlow.material as THREE.SpriteMaterial).opacity = 0.22 + 0.05 * Math.sin(t * 9);
     const rayP = id === 10 ? smooth((lt - 0.3) / 2.2) : id === 12 ? 1 : 0;
     this.rays.forEach((r, k) => { r.visible = rayP > 0; const u = clamp01(rayP * 1.4 - (k % 4) * 0.08); r.scale.set(1, Math.max(0.01, u * r.userData.len), 1); });
     this.pan.visible = id === 6;
@@ -557,13 +557,13 @@ export class World {
         break;
       }
       case 7: {
-        pp(LONDONERS[3], 61, -7.2, 0.15, 47.6, { mode: "stand", expr: t > L(C.zharilkoy) ? "shock" : "smile", prop: ["raise", "walkie"] });
+        pp(LONDONERS[3], 61, -6.4, 0.15, 46.3, { mode: "stand", expr: t > L(C.zharilkoy) ? "shock" : "smile", prop: ["raise", "walkie"] });
         if (t > L(C.zharilkoy)) burst(FACADE[0], FACADE[1] - 8, FACADE[2] + 6, clamp01((t - L(C.zharilkoy)) / 0.5), 22, "#ffb347");
         break;
       }
       case 8: case 9: {
         for (let k = 0; k < 7; k++) {
-          const x = -12 + k * 2.6 + (k % 2 ? 0.4 : -0.4) * (t - C.s7), z = 45.6 + (k % 3) * 1.6;
+          const x = -16 + k * 2.6 + (k % 2 ? 0.4 : -0.4) * (t - C.s7), z = 29.5 + (k % 3) * 1.6;
           pp(LONDONERS[k % 5], 70 + k, x, 0.15, z, { mode: "stroll", phase: (t + hh(k)) % 1, expr: id === 8 ? "neutral" : t > L(C.bylo) ? "nervous" : "neutral", prop: id === 8 || t < L(C.bylo) - 0.2 ? ["raise", "umbrella"] : null });
         }
         break;

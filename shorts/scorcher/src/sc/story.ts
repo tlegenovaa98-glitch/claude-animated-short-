@@ -35,8 +35,8 @@ const at = (cue: number, shotStart: number) => cue - shotStart; // cue in shot-l
 export const SHOTS: Shot[] = [
   // 1 hook: tight on the melting wing mirror, pull back and tilt up to the blazing tower
   { id: 1, a: T(0), b: T(1), light: "day", set: "london", keys: (d) => [
-    { t: 0, p: [cx + 3.3, 1.25, cz + 2.4], l: [cx + 1.55, 1.05, cz + 0.95], fov: 34 },
-    { t: at(C.rasplavil, S[0]) - 0.2, p: [cx + 3.6, 1.35, cz + 2.9], l: [cx + 1.5, 1.0, cz + 0.9], fov: 36 },
+    { t: 0, p: [cx + 3.8, 1.3, cz + 3.2], l: [cx + 1.2, 1.0, cz + 0.9], fov: 34 },
+    { t: at(C.rasplavil, S[0]) - 0.2, p: [cx + 4.2, 1.35, cz + 3.6], l: [cx + 1.1, 1.0, cz + 0.9], fov: 36 },
     { t: d - 0.2, p: [cx + 9, 1.4, cz + 10], l: [0, 30, 14], fov: 50, roll: -0.07 },
   ] },
   // 2 London establishing: aerial glide past the tower, tilt to its wide top on "шире"
@@ -57,18 +57,17 @@ export const SHOTS: Shot[] = [
     return [
       { t: 0, p: [cx + 12, 1.5, cz + 6], l: [cx + 3, 1.4, cz], fov: 40 },
       { t: at(C.zerkalo, s) - 0.3, p: [cx + 10, 1.5, cz + 5.4], l: [cx + 3, 1.3, cz], fov: 38 },
-      { t: at(C.zerkalo, s) - 0.07, cut: true, p: [cx + 2.9, 1.3, cz + 2.2], l: [cx + 1.5, 1.0, cz + 0.95], fov: 32 },
-      { t: at(C.znachok, s) - 0.37, p: [cx + 2.75, 1.25, cz + 2.0], l: [cx + 1.5, 0.98, cz + 0.95], fov: 30 },
-      { t: at(C.znachok, s) - 0.07, cut: true, p: [cx + 4.4, 0.95, cz + 0.9], l: [cx + 2.35, 0.72, cz], fov: 30, roll: 0.05 },
-      { t: at(C.bok, s) - 0.37, p: [cx + 4.2, 0.95, cz + 0.75], l: [cx + 2.35, 0.72, cz], fov: 28, roll: 0.06 },
+      { t: at(C.zerkalo, s) - 0.07, cut: true, p: [cx + 3.6, 1.45, cz + 3.0], l: [cx + 1.3, 0.95, cz + 0.95], fov: 38 },
+      { t: at(C.znachok, s) - 0.07, p: [cx + 4.6, 1.2, cz + 2.4], l: [cx + 2.2, 0.75, cz + 0.4], fov: 38, roll: 0.05 },
+      { t: at(C.bok, s) - 0.37, p: [cx + 4.4, 1.15, cz + 2.3], l: [cx + 2.2, 0.75, cz + 0.4], fov: 36, roll: 0.06 },
       { t: at(C.bok, s) - 0.07, cut: true, p: [cx - 0.5, 0.95, cz + 4.6], l: [cx, 0.62, cz + 0.9], fov: 40 },
       { t: S[4] - s, p: [cx - 0.2, 0.9, cz + 3.8], l: [cx, 0.6, cz + 0.9], fov: 37, roll: -0.04 },
     ];
   } },
   // 5 journalists swarm the car
   { id: 5, a: T(4), b: T(5), light: "day", set: "london", keys: (d) => [
-    { t: 0, p: [cx - 3, 3.6, cz + 13], l: [cx + 0.5, 1.2, cz + 1], fov: 44 },
-    { t: d, p: [cx - 1.8, 2.8, cz + 10], l: [cx + 0.5, 1.3, cz + 1], fov: 40, roll: -0.04 },
+    { t: 0, p: [cx - 1.5, 2.6, cz + 8], l: [cx + 0.5, 1.2, cz - 1], fov: 46 },
+    { t: d, p: [cx - 1, 2.2, cz + 6.6], l: [cx + 0.5, 1.3, cz - 1], fov: 44, roll: -0.04 },
   ] },
   // 6 frying pan on the pavement, egg fries
   { id: 6, a: T(5), b: T(6), light: "day", set: "london", keys: (d) => [
@@ -79,8 +78,8 @@ export const SHOTS: Shot[] = [
   { id: 7, a: T(6), b: T(7), light: "day", set: "london", keys: (d) => {
     const z = at(C.zharilkoy, S[6]);
     return [
-      { t: 0, p: [-9, 1.2, 50], l: [-2, 20, 14], fov: 52 },
-      { t: z - 0.5, p: [-8.5, 1.3, 48.5], l: [-2, 21, 14], fov: 50 },
+      { t: 0, p: [-8.4, 1.5, 49.2], l: [-3, 12, 20], fov: 54 },
+      { t: z - 0.5, p: [-8.2, 1.5, 48.6], l: [-3, 13, 20], fov: 52 },
       { t: z - 0.1, p: [-5, 6, 40], l: [0, 34, 14], fov: 34, roll: -0.08 },
       { t: d, p: [-4.6, 6.4, 39.2], l: [0, 34, 14], fov: 32, roll: -0.08 },
     ];
