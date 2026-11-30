@@ -245,7 +245,8 @@ const lidAt = (f: number, seed: number) => {
   for (let n = 0; s <= f && n < 300; n++) { const k = f - s; if (k >= 0 && k < 4) return LID[k]; s += Math.round(15 + 54 * hh(seed * 31 + n, 13)); }
   return 0;
 };
-const tier = (d: number): [number, number, number] => (d < 3.2 ? [1800, 3000, 3] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4]);
+// shortcut: card canvases sized for the 720x1280 render; double them for a 1440x2560 final
+const tier = (d: number): [number, number, number] => (d < 3.2 ? [900, 1500, 1.5] : d < 6.5 ? [540, 900, 0.9] : d < 16 ? [240, 400, 0.4] : [120, 200, 0.2]);
 const L = (cue: number) => cue - 2 / FPS; // reactions land ~2 f before their word
 
 // ---------------- world ----------------
@@ -275,7 +276,7 @@ export class World {
     });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(1100, 48, 24), this.skyMat);
     this.sky.renderOrder = -1; this.sky.frustumCulled = false; this.sky.layers.set(NOINK); R.add(this.sky);
-    this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
+    this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048);
     R.add(this.hemi, this.sun, this.sun.target);
     this.cloudMaps = { day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)), grey: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.grey.cloud)) };
     for (let i = 0; i < 14; i++) {
